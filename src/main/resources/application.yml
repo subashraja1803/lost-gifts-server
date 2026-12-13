@@ -1,0 +1,39 @@
+server:
+  port: ${PORT:4000}
+
+spring:
+  application:
+    name: lost-gifts-server
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${USER_MAIL:}
+    password: ${AUTH_PASS:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  crypto-key: ${CRYPTO_KEY:}
+  jwt-secret: ${JWT_PVT_KEY:}
+  jwt-expiration-ms: 28800000
+  session-inactivity-ms: 28800000
+  otp-expiration-minutes: 10
+  firebase:
+    enabled: ${FIREBASE_ENABLED:true}
+    project-id: ${FIREBASE_PROJECT_ID:lost-gifts-2024}
+    api-key: ${FIREBASE_API_KEY:}
+    credentials-path: ${FIREBASE_CREDENTIALS_PATH:}
+    credentials-json: ${FIREBASE_CREDENTIALS_JSON:}
+    users-collection: registeredUsers
+    items-collection: lostGiftsItems
+    requests-collection: itemRequests
+    messages-collection: itemMessages
+    reports-collection: itemReports
+    rest-base-url: https://firestore.googleapis.com/v1
+  mail:
+    from: ${USER_MAIL:}
+    otp-subject: Lost Gifts OTP Verification
